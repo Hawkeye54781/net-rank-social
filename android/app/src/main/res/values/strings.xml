@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Social Tennis</string>
+    <string name="title_activity_main">Social Tennis</string>
+    <string name="package_name">io.github.hawkeye54781.socialtennis</string>
+    <string name="custom_url_scheme">io.github.hawkeye54781.socialtennis</string>
+</resources>

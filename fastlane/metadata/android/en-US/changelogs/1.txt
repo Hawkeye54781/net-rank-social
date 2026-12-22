@@ -1,0 +1,2 @@
+First release: rotating doubles, one-tap court assignment, optional skill grading, session
+history, remembered regulars, and JSON backup export/import.
