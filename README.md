@@ -62,14 +62,16 @@ Privacy policy: `docs/privacy.html` (publish as-is, e.g. GitHub Pages).
 
 ## Before the first store upload
 
-- [ ] **App ID** - `io.github.hawkeye54781.netsocial` in `capacitor.config.ts` and
+- [x] **App ID** - `io.github.hawkeye54781.netsocial` in `capacitor.config.ts` and
       `android/app/build.gradle`. Immutable after the first upload.
 - [ ] **Ko-fi URL** - set `KOFI_URL` in `src/config.ts`; the Support row is hidden while empty.
-- [ ] **Signing key** - create a keystore and a `keystore.properties`, then wire
-      `signingConfigs` in `android/app/build.gradle`. Never commit either.
-- [ ] **Store listing** - `fastlane/metadata/android/en-US/` text and images are filled in
+- [x] **Signing key** - upload keystore at `~/.keys/net-social-upload.jks`; credentials in
+      `~/.keys/net-social-keystore.properties` and `android/keystore.properties` (gitignored).
+      Keep both backups - losing the key means Play App Signing reset. Release AAB:
+      `android/app/build/outputs/bundle/release/app-release.aab`.
+- [x] **Store listing** - `fastlane/metadata/android/en-US/` text and images are filled in
       (icon, feature graphic, three phone screenshots); re-capture screenshots if the UI changes.
-- [ ] **Privacy policy URL** - publish `docs/privacy.html`.
+- [x] **Privacy policy URL** - https://hawkeye54781.github.io/net-social/privacy.html (Pages, main /docs)
 - [ ] **Pricing** - paid upfront, set in Play Console. Planned **€3.49** (≈ €2.41 kept after
       23% VAT and the 15% Play fee). Additional formats are later console-side add-ons at
       **€2.49** each, bundle 40% off the sum of add-on prices. Never hardcode prices in the app.
