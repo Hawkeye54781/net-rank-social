@@ -1,4 +1,4 @@
-package io.github.hawkeye54781.socialtennis;
+package io.github.hawkeye54781.netsocial;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;

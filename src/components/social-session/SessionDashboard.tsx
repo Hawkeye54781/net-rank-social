@@ -63,7 +63,10 @@ export default function SessionDashboard({ api, pastNames = [] }: SessionDashboa
 
   return (
     <div className="min-h-screen bg-[#121212] flex flex-col">
-      <header className="sticky top-0 z-40 bg-[#121212] px-4 py-4 pt-10 border-b border-[#2a2a2a]">
+      <header
+        className="sticky top-0 z-40 bg-[#121212] px-4 pb-4 border-b border-[#2a2a2a]"
+        style={{ paddingTop: 'calc(env(safe-area-inset-top, 0px) + 16px)' }}
+      >
         <div className="flex items-center justify-between mb-1">
           <span className="w-9" />
           <div className="text-center">
@@ -83,7 +86,10 @@ export default function SessionDashboard({ api, pastNames = [] }: SessionDashboa
         </div>
       </header>
 
-      <main className="flex-1 overflow-y-auto px-4 pb-24">
+      <main
+        className="flex-1 overflow-y-auto px-4"
+        style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 32px)' }}
+      >
         {error && (
           <div className="flex items-center gap-2 p-3 mt-4 bg-[#2a2a2a] rounded-xl text-red-400">
             <span>{error}</span>

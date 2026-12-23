@@ -1,4 +1,4 @@
-# Social Tennis
+# Net Social
 
 Offline rotating-partners scheduler for social tennis, on Android. One buyer, one phone, no
 accounts, no server, no ads. Sessions live on the device and can be exported to a JSON backup.
@@ -18,7 +18,7 @@ npm run build
 
 ## Android
 
-Requires JDK 21+ and the Android SDK.
+Requires JDK 21+ and the Android SDK (platform `android-37.0`, build-tools `37.0.0`).
 
 ```bash
 npm run sync       # builds the web bundle into android/
@@ -28,10 +28,11 @@ npm run android    # assembleDebug APK
 Or open `android/` in Android Studio. Release build:
 
 ```bash
-cd android && ./gradlew bundleRelease   # needs a signing config, see below
+cd android && JAVA_HOME="$HOME/.local/jdk/jdk-21.0.13.1+2" ./gradlew bundleRelease
 ```
 
-This project is Capacitor 9: minSdk 26 (Android 8), compile/target 37.
+This project is Capacitor 9: minSdk 26 (Android 8), compile/target 37. Edge-to-edge is on, so
+headers pad with `env(safe-area-inset-top)` — keep that when editing the header.
 
 ## What is in the box
 
@@ -41,7 +42,7 @@ This project is Capacitor 9: minSdk 26 (Android 8), compile/target 37.
 | Screens | `src/components/social-session/*` |
 | Backup | `src/lib/backup.ts` (validate), `src/lib/export-file.ts` (share sheet) |
 | Regulars chips | `src/lib/roster.ts` (derived from session history) |
-| Format/entitlement seam | `src/formats/index.ts` |
+| Format registry | `src/formats/index.ts` |
 | Assertions | `src/lib/check.ts` (`npm run check`) |
 
 `rotation-utils` is greedy: it minimises repeat partners rather than guaranteeing none. A pair
@@ -61,23 +62,21 @@ Privacy policy: `docs/privacy.html` (publish as-is, e.g. GitHub Pages).
 
 ## Before the first store upload
 
-- [ ] **App ID** - currently `io.github.hawkeye54781.socialtennis` in `capacitor.config.ts`.
-      It is immutable after the first upload; change it now if you want a different one.
+- [ ] **App ID** - `io.github.hawkeye54781.netsocial` in `capacitor.config.ts` and
+      `android/app/build.gradle`. Immutable after the first upload.
 - [ ] **Ko-fi URL** - set `KOFI_URL` in `src/config.ts`; the Support row is hidden while empty.
 - [ ] **Signing key** - create a keystore and a `keystore.properties`, then wire
       `signingConfigs` in `android/app/build.gradle`. Never commit either.
 - [ ] **Store listing** - `fastlane/metadata/android/en-US/` text and images are filled in
       (icon, feature graphic, three phone screenshots); re-capture screenshots if the UI changes.
 - [ ] **Privacy policy URL** - publish `docs/privacy.html`.
-- [ ] **Pricing** - paid upfront, set in Play Console (planned €2.99, regional ladder for
-      low-income markets). Add-on formats are a later console-side SKU; do not hardcode prices
-      in the app.
+- [ ] **Pricing** - paid upfront, set in Play Console. Planned **€7.49** (≈ €5.18 kept after
+      23% VAT and the 15% Play fee). Additional formats are later console-side add-ons at
+      **€4.99** each, bundle 40% off the sum of add-on prices. Never hardcode prices in the app.
 
 ## Distribution notes
 
-- **Play and F-Droid builds are signed by different keys.** F-Droid re-signs from source, so an
-  F-Droid install cannot update over a Play install. Pick a channel and say so in the listing.
-- The F-Droid build is the same source, free and full. It has no billing code.
+- The Play build is the only channel for now (F-Droid dropped).
 - Play's refund window (48h) is the only trial; there is no free tier in v1.
 
 ## Licence

@@ -60,11 +60,17 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#121212] flex flex-col">
-      <header className="sticky top-0 z-40 bg-[#121212] px-4 py-4 pt-10 border-b border-[#2a2a2a]">
-        <h1 className="text-lg font-semibold tracking-wide text-white text-center">Social Tennis</h1>
+      <header
+        className="sticky top-0 z-40 bg-[#121212] px-4 pb-4 border-b border-[#2a2a2a]"
+        style={{ paddingTop: 'calc(env(safe-area-inset-top, 0px) + 16px)' }}
+      >
+        <h1 className="text-lg font-semibold tracking-wide text-white text-center">Net Social</h1>
       </header>
 
-      <main className="flex-1 overflow-y-auto px-4 pb-10">
+      <main
+        className="flex-1 overflow-y-auto px-4"
+        style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 40px)' }}
+      >
         <div className="mt-4 max-w-md mx-auto space-y-6">
           <div className="bg-[#2a2a2a] rounded-2xl p-6">
             <h2 className="text-2xl font-bold text-white mb-2">Start Social Tennis Session</h2>

@@ -1,4 +1,5 @@
-// ponytail: one registry + one stored set; billing plugs in here when a second format ships
+// ponytail: one flat registry; the whole app is paid upfront, so every format in it is unlocked.
+// Billing plugs in here when a second format ships as an add-on.
 export interface Format {
   id: string;
   label: string;
@@ -6,19 +7,6 @@ export interface Format {
 
 export const FORMATS: Format[] = [{ id: 'rotation', label: 'Rotating doubles' }];
 
-const UNLOCKED_KEY = 'social-tennis-unlocked';
-
-// ponytail: FOSS/dev builds unlock everything; a Play build reads the stored purchase set
-export function unlockedFormats(): Set<string> {
-  if (import.meta.env.VITE_FLAVOR !== 'play') return new Set(FORMATS.map((f) => f.id));
-  try {
-    return new Set<string>(JSON.parse(localStorage.getItem(UNLOCKED_KEY) || '[]'));
-  } catch {
-    return new Set();
-  }
-}
-
 export function availableFormats(): Format[] {
-  const unlocked = unlockedFormats();
-  return FORMATS.filter((f) => unlocked.has(f.id));
+  return FORMATS;
 }
