@@ -1,0 +1,29 @@
+Run a fair social tennis session without a whiteboard.
+
+Add the players who turned up, set how many courts you have, and let the app fill them. Players
+who sit out come back in next round, and match counts stay level so nobody spends the evening
+waiting.
+
+WHAT IT DOES
+- Rotating doubles: four to a court, partners and opponents mixed each round
+- Fill every court in one tap, top up a court that is a player short, or swap someone out
+- Mark a court finished and those four go back into the queue with one more match each
+- Optional skill grading (1-3) to keep courts balanced
+- A live timer for the session
+- Past sessions list, with who played and how many matches
+- Your regulars are remembered: tap a name from a past session to add them
+
+MADE FOR SMALL GROUPS
+Two courts at the park, a roll-up of twelve, a club night with a whiteboard in the corner. No
+sign-ups, no per-player accounts, no court booking. One person runs the session on their phone.
+
+OFFLINE, AND YOURS
+Everything works in airplane mode. Sessions stay on your phone, nothing is uploaded, there are
+no ads and no tracking. Export a JSON backup before changing phones or reinstalling, and import
+it on the new one.
+
+NO ACCOUNT, NO SUBSCRIPTION
+Buy it once. No sign-in, no renewal, no data plan needed at the courts.
+Rotating doubles is the only format today - more social formats are on the way.
+
+One payment, yours for good.
