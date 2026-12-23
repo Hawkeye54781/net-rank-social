@@ -161,6 +161,9 @@ export default function App() {
             <p className="text-[#a0a0a0] text-sm">
               Offline social tennis rotation. No account, no ads, no signal needed. Your sessions are stored only on this device.
             </p>
+            <p className="text-[#a0a0a0] text-sm">
+              Rotating doubles is the only format today - more social formats are on the way.
+            </p>
             {KOFI_URL && (
               <button
                 type="button"
