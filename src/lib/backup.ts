@@ -10,7 +10,7 @@ export interface Backup {
   settings: SessionSettings;
 }
 
-const DEFAULT_SETTINGS: SessionSettings = { runnerName: '', numCourts: 3, gradingEnabled: false };
+const DEFAULT_SETTINGS: SessionSettings = { numCourts: 3, gradingEnabled: false };
 
 export function buildBackup(): Backup {
   return {

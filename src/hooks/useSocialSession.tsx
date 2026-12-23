@@ -7,7 +7,7 @@ export interface UseSocialSessionReturn {
   session: Session | null;
   auditRecords: AuditRecord[];
   error: string | null;
-  startSession: (runnerName: string, numCourts: number, gradingEnabled?: boolean) => void;
+  startSession: (numCourts: number, gradingEnabled?: boolean) => void;
   addPlayer: (name: string) => boolean;
   removePlayer: (playerId: string) => void;
   setPlayerSkill: (playerId: string, skill?: 1 | 2 | 3) => void;
@@ -19,7 +19,7 @@ export interface UseSocialSessionReturn {
 }
 
 export function loadSettings(): SessionSettings {
-  return readJson<SessionSettings>(KEYS.settings, { runnerName: '', numCourts: 3, gradingEnabled: false });
+  return readJson<SessionSettings>(KEYS.settings, { numCourts: 3, gradingEnabled: false });
 }
 
 export function saveSettings(settings: SessionSettings): void {
@@ -51,12 +51,11 @@ export function useSocialSession(): UseSocialSessionReturn {
     localStorage.setItem(KEYS.pairs, JSON.stringify(Object.fromEntries(pairHistory)));
   }, [pairHistory]);
 
-  const startSession = useCallback((runnerName: string, numCourts: number, gradingEnabled = false) => {
+  const startSession = useCallback((numCourts: number, gradingEnabled = false) => {
     const courts: Court[] = Array.from({ length: numCourts }, (_, i) => createEmptyCourt(i + 1));
 
     const newSession: Session = {
       id: generateId(),
-      runnerName,
       gradingEnabled,
       numCourts,
       players: [],
@@ -313,7 +312,6 @@ export function useSocialSession(): UseSocialSessionReturn {
     const endTime = new Date().toISOString();
     const auditRecord: AuditRecord = {
       id: generateId(),
-      runnerName: session.runnerName,
       playerNames: session.players.map(p => p.name),
       startTime: session.startTime,
       endTime,

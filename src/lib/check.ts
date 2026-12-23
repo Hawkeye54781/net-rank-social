@@ -55,7 +55,6 @@ function makePlayers(n: number): Player[] {
 {
   const record = (id: string, playerNames: string[]): AuditRecord => ({
     id,
-    runnerName: 'Runner',
     playerNames,
     startTime: '2026-01-01T10:00:00.000Z',
     endTime: '2026-01-01T11:00:00.000Z',
@@ -76,7 +75,7 @@ function makePlayers(n: number): Player[] {
     version: 1,
     sessions: [],
     pairs: {},
-    settings: { runnerName: '', numCourts: 3, gradingEnabled: false },
+    settings: { numCourts: 3, gradingEnabled: false },
   };
   assert.throws(() => parseBackup('{'));
   assert.throws(() => parseBackup(JSON.stringify({ ...valid, version: 2 })), /Not a valid backup/);

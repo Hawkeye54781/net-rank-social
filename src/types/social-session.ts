@@ -21,7 +21,6 @@ export interface Court {
 
 export interface Session {
   id: string;
-  runnerName: string;
   gradingEnabled?: boolean; // ponytail: opt-in at setup, absent on old sessions = off
   numCourts: number;
   players: Player[];
@@ -32,14 +31,12 @@ export interface Session {
 }
 
 export interface SessionSettings {
-  runnerName: string;
   numCourts: number;
   gradingEnabled: boolean;
 }
 
 export interface AuditRecord {
   id: string;
-  runnerName: string;
   playerNames: string[];
   startTime: string;
   endTime: string;

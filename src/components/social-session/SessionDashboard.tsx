@@ -81,9 +81,6 @@ export default function SessionDashboard({ api, pastNames = [] }: SessionDashboa
             End Session
           </button>
         </div>
-        <div className="text-center text-[#a0a0a0] text-sm">
-          Runner: {session.runnerName}
-        </div>
       </header>
 
       <main

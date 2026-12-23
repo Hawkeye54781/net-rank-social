@@ -60,8 +60,7 @@ export default function SessionAudit({ records }: SessionAuditProps) {
                 <div key={record.id} className="border-b border-[#3a3a3a] pb-4 last:border-b-0 last:pb-0">
                   <div className="flex justify-between items-start">
                     <div>
-                      <p className="font-semibold text-white">Runner: {record.runnerName}</p>
-                      <p className="text-sm text-[#a0a0a0]">
+                      <p className="font-semibold text-white">
                         {formatDate(record.startTime)}
                       </p>
                     </div>

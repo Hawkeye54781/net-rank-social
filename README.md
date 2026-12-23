@@ -70,9 +70,9 @@ Privacy policy: `docs/privacy.html` (publish as-is, e.g. GitHub Pages).
 - [ ] **Store listing** - `fastlane/metadata/android/en-US/` text and images are filled in
       (icon, feature graphic, three phone screenshots); re-capture screenshots if the UI changes.
 - [ ] **Privacy policy URL** - publish `docs/privacy.html`.
-- [ ] **Pricing** - paid upfront, set in Play Console. Planned **€7.49** (≈ €5.18 kept after
+- [ ] **Pricing** - paid upfront, set in Play Console. Planned **€3.49** (≈ €2.41 kept after
       23% VAT and the 15% Play fee). Additional formats are later console-side add-ons at
-      **€4.99** each, bundle 40% off the sum of add-on prices. Never hardcode prices in the app.
+      **€2.49** each, bundle 40% off the sum of add-on prices. Never hardcode prices in the app.
 
 ## Distribution notes
 

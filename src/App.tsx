@@ -15,7 +15,6 @@ export default function App() {
   const { session, auditRecords, startSession } = api;
 
   const initial = loadSettings();
-  const [runnerName, setRunnerName] = useState(initial.runnerName);
   const [numCourts, setNumCourts] = useState(initial.numCourts || 3);
   const [gradingEnabled, setGradingEnabled] = useState(initial.gradingEnabled);
   const [backupMsg, setBackupMsg] = useState('');
@@ -28,10 +27,9 @@ export default function App() {
   }
 
   const handleStart = () => {
-    const name = runnerName.trim();
-    if (!name || formats.length === 0) return;
-    saveSettings({ runnerName: name, numCourts, gradingEnabled });
-    startSession(name, numCourts, gradingEnabled);
+    if (formats.length === 0) return;
+    saveSettings({ numCourts, gradingEnabled });
+    startSession(numCourts, gradingEnabled);
   };
 
   const handleExport = async () => {
@@ -80,20 +78,6 @@ export default function App() {
 
             <div className="space-y-4">
               <div className="space-y-2">
-                <label htmlFor="runnerName" className="text-white text-sm font-medium">
-                  Your Name
-                </label>
-                <input
-                  id="runnerName"
-                  type="text"
-                  placeholder="Enter your name"
-                  className="w-full h-12 rounded-xl border-2 border-[#3a3a3a] bg-[#2a2a2a] px-4 text-white placeholder-[#a0a0a0] focus:outline-none focus:border-[#CFFF04] transition-colors"
-                  value={runnerName}
-                  onChange={(e) => setRunnerName(e.target.value)}
-                />
-              </div>
-
-              <div className="space-y-2">
                 <label htmlFor="numCourts" className="text-white text-sm font-medium">
                   Number of Courts
                 </label>
@@ -129,7 +113,7 @@ export default function App() {
 
               <button
                 type="button"
-                disabled={!runnerName.trim() || formats.length === 0}
+                disabled={formats.length === 0}
                 className="w-full h-12 bg-[#CFFF04] text-black font-semibold rounded-xl hover:bg-[#b8e600] transition-colors disabled:opacity-50"
                 onClick={handleStart}
               >
