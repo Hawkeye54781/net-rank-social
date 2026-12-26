@@ -8,7 +8,7 @@ WHAT IT DOES
 - Rotating doubles: four to a court, partners and opponents mixed each round
 - Fill every court in one tap, top up a court that is a player short, or swap someone out
 - Mark a court finished and those four go back into the queue with one more match each
-- Optional skill grading (1-3) to keep courts balanced
+- Optional skill grading (1-3) to keep courts balanced - available as a one-time add-on
 - A live timer for the session
 - Past sessions list, with who played and how many matches
 - Your regulars are remembered: tap a name from a past session to add them
@@ -22,8 +22,8 @@ Everything works in airplane mode. Sessions stay on your phone, nothing is uploa
 no ads and no tracking. Export a JSON backup before changing phones or reinstalling, and import
 it on the new one.
 
-NO ACCOUNT, NO SUBSCRIPTION
-Buy it once. No sign-in, no renewal, no data plan needed at the courts.
+FREE, NO ACCOUNT, NO ADS
+The base app is free: rotating doubles, offline, with no sign-in, no ads and no subscription.
+Optional add-ons, like skill grading, are one-time purchases - yours for good.
+If you find it useful, there is a Support button in the app to buy the developer a coffee.
 Rotating doubles is the only format today - more social formats are on the way.
-
-One payment, yours for good.

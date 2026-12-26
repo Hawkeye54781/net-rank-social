@@ -1,7 +1,8 @@
 # Net Social
 
-Offline rotating-partners scheduler for social tennis, on Android. One buyer, one phone, no
-accounts, no server, no ads. Sessions live on the device and can be exported to a JSON backup.
+Offline rotating-partners scheduler for social tennis, on Android. Free base app, no
+accounts, no server, no ads; optional add-ons (starting with skill grading) are one-time
+in-app purchases. Sessions live on the device and can be exported to a JSON backup.
 
 The app is the social rotation section of the club app, extracted into a standalone product.
 The rotation algorithm and session state come from that codebase unchanged.
@@ -23,7 +24,14 @@ Requires JDK 21+ and the Android SDK (platform `android-37.0`, build-tools `37.0
 ```bash
 npm run sync       # builds the web bundle into android/
 npm run android    # assembleDebug APK
+npx cap run android --target <id> --url http://<lan-ip>:5173   # live reload on device
 ```
+
+Billing test notes: Play Billing only works on an install from Play (internal testing track)
+with a license-tester account; a debug/adb build shows the locked UI and treats billing as
+unavailable. For UI testing without Play, use the browser (`npm run dev` simulates the
+purchase) or build with `VITE_DEV_UNLOCK=1 npm run build` to simulate it on device. The unlock
+cache key is `net-social-unlocked` in localStorage.
 
 Or open `android/` in Android Studio. Release build:
 
@@ -43,6 +51,7 @@ headers pad with `env(safe-area-inset-top)` — keep that when editing the heade
 | Backup | `src/lib/backup.ts` (validate), `src/lib/export-file.ts` (share sheet) |
 | Regulars chips | `src/lib/roster.ts` (derived from session history) |
 | Format registry | `src/formats/index.ts` |
+| Add-on entitlement | `src/lib/entitlements.ts` + `android/.../BillingPlugin.java` (Play Billing 9.2.1) |
 | Assertions | `src/lib/check.ts` (`npm run check`) |
 
 `rotation-utils` is greedy: it minimises repeat partners rather than guaranteeing none. A pair
@@ -70,11 +79,12 @@ Privacy policy: `docs/privacy.html` (publish as-is, e.g. GitHub Pages).
       Keep both backups - losing the key means Play App Signing reset. Release AAB:
       `android/app/build/outputs/bundle/release/app-release.aab`.
 - [x] **Store listing** - `fastlane/metadata/android/en-US/` text and images are filled in
-      (icon, feature graphic, three phone screenshots); re-capture screenshots if the UI changes.
+      (icon, feature graphic, four phone screenshots); re-capture screenshots if the UI changes.
 - [x] **Privacy policy URL** - https://hawkeye54781.github.io/net-social/privacy.html (Pages, main /docs)
-- [ ] **Pricing** - paid upfront, set in Play Console. Planned **€3.49** (≈ €2.41 kept after
-      23% VAT and the 15% Play fee). Additional formats are later console-side add-ons at
-      **€2.49** each, bundle 40% off the sum of add-on prices. Never hardcode prices in the app.
+- [ ] **Pricing** - app is **free**; in-app product `skill_grading` at **€1.99** one-time
+      (≈ €1.37 kept after 23% VAT and the 15% Play fee). Price is read from Play, not hardcoded.
+      Add yourself as a license tester to buy it for free in testing. More formats later as
+      add-ons.
 
 ## Distribution notes
 

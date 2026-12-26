@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Browser } from '@capacitor/browser';
 import { Coffee, Download, Upload } from 'lucide-react';
 import { useSocialSession, loadSettings, saveSettings } from './hooks/useSocialSession';
@@ -9,6 +9,7 @@ import { parseBackup, applyBackup } from './lib/backup';
 import { exportBackupFile } from './lib/export-file';
 import { availableFormats } from './formats';
 import { KOFI_URL } from './config';
+import { SKILL_GRADING, cachedOwned, queryAddon, buyAddon } from './lib/entitlements';
 
 export default function App() {
   const api = useSocialSession();
@@ -17,9 +18,20 @@ export default function App() {
   const initial = loadSettings();
   const [numCourts, setNumCourts] = useState(initial.numCourts || 3);
   const [gradingEnabled, setGradingEnabled] = useState(initial.gradingEnabled);
+  const [gradingOwned, setGradingOwned] = useState(cachedOwned(SKILL_GRADING));
+  const [gradingPrice, setGradingPrice] = useState('');
+  const [buyBusy, setBuyBusy] = useState(false);
+  const [buyMsg, setBuyMsg] = useState('');
   const [backupMsg, setBackupMsg] = useState('');
 
   const formats = availableFormats();
+
+  useEffect(() => {
+    queryAddon(SKILL_GRADING).then(r => {
+      setGradingOwned(r.owned);
+      if (r.price) setGradingPrice(r.price);
+    });
+  }, []);
 
   if (session) {
     const regulars = pastNames(auditRecords, session.players.map(p => p.name));
@@ -28,8 +40,26 @@ export default function App() {
 
   const handleStart = () => {
     if (formats.length === 0) return;
-    saveSettings({ numCourts, gradingEnabled });
-    startSession(numCourts, gradingEnabled);
+    const grading = gradingOwned && gradingEnabled;
+    saveSettings({ numCourts, gradingEnabled: grading });
+    startSession(numCourts, grading);
+  };
+
+  const handleBuy = async () => {
+    setBuyMsg('');
+    setBuyBusy(true);
+    try {
+      const r = await buyAddon(SKILL_GRADING);
+      if (r.owned) {
+        setGradingOwned(true);
+      } else if (r.pending) {
+        setBuyMsg('Payment pending - skill grading unlocks when it completes.');
+      }
+    } catch {
+      setBuyMsg('Could not open Google Play. Check your connection and try again.');
+    } finally {
+      setBuyBusy(false);
+    }
   };
 
   const handleExport = async () => {
@@ -92,20 +122,42 @@ export default function App() {
                 />
               </div>
 
-              <label className="flex items-start gap-3 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={gradingEnabled}
-                  onChange={(e) => setGradingEnabled(e.target.checked)}
-                  className="mt-1 h-5 w-5 accent-[#CFFF04]"
-                />
-                <span className="text-white text-sm font-medium">
-                  Skill grading
-                  <span className="block text-[#a0a0a0] text-xs font-normal">
-                    Balance courts by player level (1-3). Players without a grade count as 1.
+              {gradingOwned ? (
+                <label className="flex items-start gap-3 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={gradingEnabled}
+                    onChange={(e) => setGradingEnabled(e.target.checked)}
+                    className="mt-1 h-5 w-5 accent-[#CFFF04]"
+                  />
+                  <span className="text-white text-sm font-medium">
+                    Skill grading
+                    <span className="block text-[#a0a0a0] text-xs font-normal">
+                      Balance courts by player level (1-3). Players without a grade count as 1.
+                    </span>
                   </span>
-                </span>
-              </label>
+                </label>
+              ) : (
+                <div className="rounded-xl border border-[#3a3a3a] p-3 space-y-2">
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="text-white text-sm font-medium">
+                      Skill grading
+                      <span className="block text-[#a0a0a0] text-xs font-normal">
+                        Balance courts by player level (1-3). One-time add-on.
+                      </span>
+                    </span>
+                    <button
+                      type="button"
+                      disabled={buyBusy}
+                      onClick={handleBuy}
+                      className="shrink-0 h-9 px-3 rounded-lg bg-[#CFFF04] text-black text-sm font-semibold hover:bg-[#b8e600] transition-colors disabled:opacity-50"
+                    >
+                      {buyBusy ? 'Opening...' : `Unlock ${gradingPrice}`.trim()}
+                    </button>
+                  </div>
+                  {buyMsg && <p className="text-xs text-[#a0a0a0]">{buyMsg}</p>}
+                </div>
+              )}
 
               {formats.length === 0 && (
                 <p className="text-sm text-red-400">No formats are unlocked on this build.</p>
@@ -119,6 +171,17 @@ export default function App() {
               >
                 Start Session
               </button>
+
+              {KOFI_URL && (
+                <button
+                  type="button"
+                  onClick={() => Browser.open({ url: KOFI_URL })}
+                  className="w-full h-11 rounded-xl border-2 border-[#3a3a3a] text-white font-semibold hover:border-[#CFFF04] transition-colors flex items-center justify-center gap-2"
+                >
+                  <Coffee className="h-4 w-4" />
+                  Support Net Social
+                </button>
+              )}
             </div>
           </div>
 
@@ -164,16 +227,6 @@ export default function App() {
             <p className="text-[#a0a0a0] text-sm">
               Rotating doubles is the only format today - more social formats are on the way.
             </p>
-            {KOFI_URL && (
-              <button
-                type="button"
-                onClick={() => Browser.open({ url: KOFI_URL })}
-                className="w-full h-11 rounded-xl border-2 border-[#3a3a3a] text-white font-semibold hover:border-[#CFFF04] transition-colors flex items-center justify-center gap-2"
-              >
-                <Coffee className="h-4 w-4" />
-                Support development
-              </button>
-            )}
           </div>
         </div>
       </main>
