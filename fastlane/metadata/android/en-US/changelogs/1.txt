@@ -1,2 +1,3 @@
-First release: rotating doubles, one-tap court assignment, optional skill grading, session
-history, remembered regulars, and JSON backup export/import.
+First release: free rotating doubles for social tennis. One-tap court assignment, optional
+skill grading add-on, session history, remembered regulars, JSON backup export/import, and a
+Support button.
